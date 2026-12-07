@@ -23,25 +23,25 @@ When transactions start in direct messages, the details can become scattered: wh
 ## Demo journey
 
 ```text
-Buyer creates agreement
-        ↓
-Seller joins using invitation
-        ↓
-Both parties accept the same terms
-        ↓
-Buyer locks fictional credits
-        ↓
-Seller confirms delivery
-        ↓
+        Buyer creates agreement
+                 ↓
+      Seller joins using invitation
+                 ↓
+    Both parties accept the same terms
+                 ↓
+      Buyer locks fictional credits
+                 ↓
+        Seller confirms delivery
+                 ↓
    ┌─────────────┴──────────────┐
    ↓                            ↓
 Buyer releases             A dispute is raised
 credits                         ↓
-   ↓                       Both submit evidence
+   ↓                      Both submit evidence
 Transaction complete            ↓
                           Administrator reviews
                                 ↓
-                         Refund or release
+                          Refund or release
 ```
 
 ## Screenshots
