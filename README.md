@@ -2,9 +2,9 @@
 
 **A two-sided transaction trust prototype built at the Accelerate:ME × Revnu “Build Something People Want” Hackathon, Manchester · December 2026**
 
-Until helps buyers and sellers manage informal transactions through clear mutual agreements, simulated conditional settlement and structured dispute resolution. It is designed for situations where two people want to trade but don't yet trust one another: second-hand goods, social-commerce orders, student sales and freelance work.
+Until helps buyers and sellers manage informal transactions through clear mutual agreements, sandbox payment authorisation, conditional settlement and structured dispute resolution. It is designed for situations where two people want to trade but don't yet trust one another: second-hand goods, social-commerce orders, student sales and freelance work.
 
-> **Prototype notice:** Until is a hackathon demonstration using **fictional, non-redeemable credits**. It does not hold, process or transfer real money, and is not a regulated escrow or payments service.
+> **Prototype notice:** Until is a hackathon demonstration. The screenshots show **Stripe sandbox transactions with test GBP amounts**, not live customer funds. Earlier testing also used fictional, non-redeemable wallet credits. Until is not a regulated escrow or live-money payment service.
 
 ## The problem
 
@@ -14,47 +14,61 @@ When transactions start in direct messages, the details can become scattered: wh
 
 - **Two-sided accounts:** Buyer and seller sign in independently using Supabase authentication, with email confirmation.
 - **Shared agreements:** One party creates transaction terms and shares an invitation; both parties must accept the agreed version.
-- **Conditional settlement simulation:** The buyer locks fictional credits, the seller confirms delivery, and the buyer can release the credits.
-- **Transaction history:** Wallet entries and transaction states make each stage traceable.
+- **Conditional settlement:** Simulated wallet flows and Stripe sandbox testing demonstrate payment authorisation, capture and refunds without moving real customer money.
+- **Transaction history:** The seller wallet view records test payment authorisations, captures, refunds and net sandbox settlement amounts.
 - **Disputes and evidence:** Either party can raise a dispute and submit written evidence.
 - **Protected admin review:** An authorised administrator reviews the agreement and both sides' evidence, then records a reasoned refund or release decision.
 - **AI-assisted review (experimental):** An advisory summary service is designed to highlight claims, contradictions and missing information. The administrator—not the AI—makes the final decision.
 
-## Demo journey
+## Product walkthrough
+
+### Landing page
+
+![Until landing page showing the product promise and example agreement](landing-page.png)
+
+Until turns informal deals into clear, mutually accepted agreements before payment or delivery.
+
+### Seller workspace
+
+![Until seller dashboard displaying agreements and Stripe sandbox status](dashboard.png)
+
+Independent buyer and seller workspaces show agreement progress and completion status.
+
+### Stripe sandbox transaction history
+
+![Stripe sandbox payment history showing authorised, captured and refunded test transactions](My-wallet.png)
+
+The sandbox wallet documents test payment authorisation, capture, refund and seller payout calculations. **These are test GBP amounts, not live-money payments.**
+
+### Agreement details
+
+![Completed sandbox agreement with accepted terms, agreed value and deadline](Agreemant.png)
+
+An agreement view records the value, deliverables, delivery deadline and status. Both participants agree to the same terms.
+
+### Administrator dispute workspace
+
+![Administrator dispute queue showing no currently active disputes](Dispute-cases.png)
+
+Until provides a dedicated administrator dispute interface. **The screenshot shows an empty queue**, not an active dispute. The prototype also supports written evidence and reasoned administrator decisions; earlier simulated cases were tested through this workflow.
+
+## Example transaction flow
 
 ```text
-        Buyer creates agreement
+Buyer and seller agree to transaction terms
                  ↓
-      Seller joins using invitation
+        Both accept agreement
                  ↓
-    Both parties accept the same terms
+   Sandbox payment is authorised
                  ↓
-      Buyer locks fictional credits
+       Seller confirms delivery
                  ↓
-        Seller confirms delivery
+       Capture / settlement test
                  ↓
-   ┌─────────────┴──────────────┐
-   ↓                            ↓
-Buyer releases             A dispute is raised
-credits                         ↓
-   ↓                      Both submit evidence
-Transaction complete            ↓
-                          Administrator reviews
-                                ↓
-                          Refund or release
+         Transaction complete
+
+If a dispute arises: submit evidence → admin review → refund or release
 ```
-
-## Screenshots
-
-Screenshots will be added here from the demonstration environment. Before publishing, redact emails, user IDs, invitation tokens and other private data.
-
-| Screen | What it demonstrates |
-| --- | --- |
-| Landing page | Until's value proposition and onboarding |
-| Buyer / seller dashboard | Agreements, fictional wallet credits and transaction status |
-| Agreement details | Mutual acceptance and settlement timeline |
-| Dispute case | Buyer and seller statements and supporting evidence |
-| Admin review | Protected case review and human-controlled resolution |
 
 ## Technology stack
 
@@ -62,6 +76,7 @@ Screenshots will be added here from the demonstration environment. Before publis
 | --- | --- |
 | Frontend | React, TypeScript, Vite, Tailwind CSS |
 | Hosting and serverless functions | Netlify |
+| Payment testing | Stripe sandbox (test-only authorisation, capture and refunds) |
 | Backend and database | Supabase, PostgreSQL, PL/pgSQL |
 | Authentication and access control | Supabase Auth, Row Level Security (RLS), role-aware database functions |
 | AI experimentation | Modal-hosted Qwen2.5 model for advisory evidence summaries |
@@ -77,9 +92,11 @@ Browser (React + TypeScript)
     +--- Supabase PostgreSQL
     |       ├── Agreements and participants
     |       ├── Transaction state machine
-    |       ├── Fictional wallets and ledger
+    |       ├── Wallet / settlement history and ledger
     |       ├── Disputes and evidence
     |       └── Role-based security and audit history
+    |
+    +--- Stripe sandbox (test-only payment authorisation/capture/refund)
     |
     +--- Netlify serverless function (admin-only advisory summary)
                 |
@@ -94,6 +111,7 @@ Only authorised human administrators may resolve disputes.
 - Implemented role-based access controls and administrator-only resolution paths, including protections against resolving one's own disputed transaction.
 - Repository documentation records **27 database transaction and access-control checks**, as well as additional concurrency testing.
 - Live demo testing covered separate buyer and seller sign-ins, agreement acceptance, simulated funding, successful settlement, cancellation and dispute submission.
+- Subsequent Stripe sandbox demonstrations recorded test GBP authorisations, captures, refunds and net seller settlement in the product interface.
 - Tested the administrator interface with evidence from both sides; AI inference remained a separate experimental integration.
 
 ## Hackathon story
@@ -110,7 +128,7 @@ Our development workflow combined hands-on architecture, SQL implementation, AI-
 
 ## What comes next
 
-Potential next steps include validating demand with resale communities and small businesses, refining evidence capture and dispute policies, adding production-grade monitoring, and exploring payments with a licensed provider. Any future real-money feature would require separate legal, security, regulatory and payment-provider review.
+Potential next steps include validating demand with resale communities and small businesses, refining evidence capture and dispute policies, adding production-grade monitoring, and further hardening the Stripe sandbox flow and assessing production payment-provider requirements. Any future real-money feature would require separate legal, security, regulatory and payment-provider review.
 
 ## About this repository
 
@@ -118,4 +136,4 @@ This is a **public portfolio showcase** of the Until project. It intentionally c
 
 ---
 
-*Built for a hackathon. Demonstrated using fictional credits. No real-money escrow or payment services are provided.*
+*Built for a hackathon. Demonstrated with fictional credits and Stripe sandbox test payments. No real-money escrow or live payment service is provided.*
